@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Ficha RPG</title>
+    <meta name="description" content="Crie sua ficha de RPG de forma rápida e automática!">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="background-anim"></div>
+    <main class="container">
+        <header>
+            <h1>Forge de Heróis</h1>
+            <p>Crie sua lenda. Defina seu destino.</p>
+        </header>
+
+        <section class="card form-section">
+            <form id="hero-form">
+                <div class="input-group">
+                    <label for="hero-name">Nome do Herói</label>
+                    <input type="text" id="hero-name" placeholder="Ex: Arthas, o Temido" autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label>Classe do Herói</label>
+                    <div class="class-selector">
+                        <label class="class-option">
+                            <input type="radio" name="hero-class" value="guerreiro" checked>
+                            <div class="class-card">
+                                <span>⚔️</span>
+                                <strong>Guerreiro</strong>
+                            </div>
+                        </label>
+                        <label class="class-option">
+                            <input type="radio" name="hero-class" value="mago">
+                            <div class="class-card">
+                                <span>🔮</span>
+                                <strong>Mago</strong>
+                            </div>
+                        </label>
+                        <label class="class-option">
+                            <input type="radio" name="hero-class" value="ladino">
+                            <div class="class-card">
+                                <span>🗡️</span>
+                                <strong>Ladino</strong>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-generate">Gerar Atributos</button>
+            </form>
+            
+            <div id="error-message" class="alert error hidden"></div>
+        </section>
+
+        <section id="result-section" class="card result-section hidden">
+            <h2>Ficha do Herói</h2>
+            <div class="hero-header">
+                <h3 id="display-name">Nome</h3>
+                <span id="display-class" class="badge">Classe</span>
+            </div>
+            
+            <div class="attributes-grid">
+                <div class="attribute-box str">
+                    <span class="attr-icon">💪</span>
+                    <span class="attr-name">Força</span>
+                    <span class="attr-value" id="val-str">0</span>
+                </div>
+                <div class="attribute-box dex">
+                    <span class="attr-icon">🏃</span>
+                    <span class="attr-name">Destreza</span>
+                    <span class="attr-value" id="val-dex">0</span>
+                </div>
+                <div class="attribute-box int">
+                    <span class="attr-icon">🧠</span>
+                    <span class="attr-name">Inteligência</span>
+                    <span class="attr-value" id="val-int">0</span>
+                </div>
+            </div>
+            
+            <div id="success-message" class="alert success hidden">Personagem válido!</div>
+        </section>
+    </main>
+
+    <script type="module" src="src/app.js"></script>
+</body>
+</html>
