@@ -25,15 +25,20 @@ jobs:
         run: npm install
       - name: Run Unit Tests
         run: npm run coverage
-      - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v6
+
+  sonarqube:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
   deploy:
-    needs: test
+    needs: [test, sonarqube]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
