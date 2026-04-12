@@ -27,6 +27,8 @@ jobs:
         run: npm run coverage
       - name: SonarCloud Scan
         uses: SonarSource/sonarqube-scan-action@v6
+        with:
+          fetch-depth: 0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
